@@ -70,7 +70,7 @@ public class BankService {
         customer.setBalance(normalize(customer.getBalance().subtract(withdrawal)));
     }
 
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void transfer(String fromAccount, String toAccount,
                          BigDecimal amount, boolean simulateFailure) {
         validateAmount(amount);
